@@ -1,0 +1,69 @@
+<mxfile host="drawio-design">
+  <diagram id="page-1" name="Architecture at a glance">
+    <mxGraphModel grid="1" gridSize="10" background="#f9fafb">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t" value="Table state at time T - (Snowflake permanent table)" style="whiteSpace=wrap;html=1;fontSize=12;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;fontFamily=Inter;fillColor=#659eb9;strokeColor=#365c7d;fontColor=#0f1729;" vertex="1" parent="1">
+          <mxGeometry x="370" y="32.5" width="160" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="dml" value="UPDATE, DELETE, DROP - (Snowflake SQL)" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="370" y="240" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="tt" value="Time Travel window - (DATA_RETENTION_TIME_IN_DAYS)" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;focus=1;fontFamily=Inter;fillColor=#f4717e;strokeColor=#f4717e;fontColor=#0f1729;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="329.25" y="440" width="241.5" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q" value="AT or BEFORE query - (SELECT)" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="40" y="640" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="clone" value="Point-in-time clone - (CREATE ... CLONE AT)" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="260" y="640" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="undrop" value="UNDROP - (table, schema, database)" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="480" y="640" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="fs" value="Fail-safe, Snowflake Support only - (non-SQL recovery)" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="700" y="640" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="is changed by" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="t" target="dml">
+          <mxGeometry relative="1" as="geometry" x="0" />
+        </mxCell>
+        <mxCell id="edge-2" value="keeps history for" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="dml" target="tt">
+          <mxGeometry relative="1" as="geometry" x="0" />
+        </mxCell>
+        <mxCell id="edge-3" value="serves" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.2;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="tt" target="q">
+          <mxGeometry relative="1" as="geometry" x="0.764">
+            <Array as="points">
+              <mxPoint x="377.55" y="546" />
+              <mxPoint x="120" y="546" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" value="seeds" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.4;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="tt" target="clone">
+          <mxGeometry relative="1" as="geometry" x="0.637">
+            <Array as="points">
+              <mxPoint x="425.85" y="558" />
+              <mxPoint x="340" y="558" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" value="enables" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.6;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="tt" target="undrop">
+          <mxGeometry relative="1" as="geometry" x="0.69">
+            <Array as="points">
+              <mxPoint x="474.15" y="570" />
+              <mxPoint x="560" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" value="then ages into" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.8;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="tt" target="fs">
+          <mxGeometry relative="1" as="geometry" x="0.854">
+            <Array as="points">
+              <mxPoint x="522.45" y="582" />
+              <mxPoint x="780" y="582" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

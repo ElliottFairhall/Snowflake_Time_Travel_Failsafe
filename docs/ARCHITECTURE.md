@@ -1,6 +1,6 @@
 # Snowflake Time Travel and Fail-safe - Architecture and design rationale
 
-*Last updated: 2026-11-07 · commit 2edefc322*
+*Last updated: 2026-12-02 · commit c2f7a6232*
 
 ## 1. Purpose and scope
 
@@ -18,15 +18,9 @@ record of the scripts or notebook being run, so this document does not claim one
 
 ## 3. Architecture at a glance
 
-```mermaid
-graph LR
-    t["Table state at time T - (Snowflake permanent table)"] -->|is changed by| dml["UPDATE, DELETE, DROP - (Snowflake SQL)"]
-    dml -->|keeps history for| tt["Time Travel window - (DATA_RETENTION_TIME_IN_DAYS)"]
-    tt -->|serves| q["AT or BEFORE query - (SELECT)"]
-    tt -->|seeds| clone["Point-in-time clone - (CREATE ... CLONE AT)"]
-    tt -->|enables| undrop["UNDROP - (table, schema, database)"]
-    tt -->|then ages into| fs["Fail-safe, Snowflake Support only - (non-SQL recovery)"]
-```
+![Architecture at a glance diagram](diagrams/architecture-at-a-glance.png)
+
+Diagram source: [architecture-at-a-glance.drawio](diagrams/architecture-at-a-glance.drawio)
 
 Time Travel is a window behind the present; the three recovery techniques all depend on being inside it. Fail-safe
 starts where the window ends and is not user-accessible.
