@@ -49,6 +49,14 @@ ______________________________________________________________________
 
 ______________________________________________________________________
 
+## Licence
+
+Licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). You may use, copy and change the code for personal,
+educational and research purposes and for other noncommercial uses. Commercial use is not permitted. This is a
+source-available licence, not an open source one.
+
+______________________________________________________________________
+
 ## Author
 
 **Elliott Fairhall** *Data Engineering Educational Series*
